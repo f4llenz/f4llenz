@@ -1,23 +1,23 @@
 # F4llen
 
-I'm a software engineer. I build software with parallel AI coding agents, and I contribute to [T3 Code](https://github.com/pingdotgg/t3code), the open source app I run them in. I work in Go, Rust, TypeScript and Laravel.
+I work on backend systems and developer tools in Go, Rust, TypeScript and Laravel. Much of my public work deals with bugs that are easy to miss: retries that undo newer data, saves that overwrite someone else's edit, credentials that open more than they should.
 
-**I'm open to software engineering roles.**
+I develop with parallel AI coding agents and own the specifications, the review decisions and the releases. In the 12 months to 27 December 2026, more than 3,100 of my pull requests were merged across public and private repositories ([public ones](https://github.com/search?q=author%3Af4llenz+is%3Apr+is%3Amerged+is%3Apublic+merged%3A2025-12-28..2026-12-27&type=pullrequests)).
 
-## How I ship
+## Selected work
 
-For larger changes, I start with a written proposal that says what the change must do. Agents then build and test in separate git worktrees, a model from another provider reviews the result, and each finding is verified before anything changes. In my own repositories, a pull request merges only after its checks pass on the reviewed commit.
+**Apple Wallet pass security, [spatie/laravel-mobile-pass](https://github.com/spatie/laravel-mobile-pass/pull/83).** Every pass carried the same secret, so anyone who opened one could access any other pass whose serial number they knew. I contributed per-pass tokens that holders of older passes can't forge, with a way to keep already issued passes updating. Released as an opt-in mode in [1.12.0](https://github.com/spatie/laravel-mobile-pass/releases/tag/1.12.0).
 
-In the 12 months to 27 December 2026, **more than 3,100 of my pull requests were merged** across public and private repositories. [About 50 of them are public](https://github.com/search?q=author%3Af4llenz+is%3Apr+is%3Amerged+is%3Apublic+merged%3A2025-12-28..2026-12-27&type=pullrequests).
+**State bugs in [T3 Code](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Af4llenz+is%3Amerged), the open source app I run my agents in.** Eight merged pull requests, including fixes for [settings saves that reverted edits made on disk](https://github.com/pingdotgg/t3code/pull/18582), [queued results that switched a thread back to an old model](https://github.com/pingdotgg/t3code/pull/22579) and [running turns that changed when the model list refreshed](https://github.com/pingdotgg/t3code/pull/59689).
 
-## Merged contributions
+**Pet health sensors in [Home Assistant](https://github.com/home-assistant/core/pull/190347).** Three sensors for Tractive trackers, delivered across the [Python client](https://github.com/zhulik/aiotractive/pull/235), the integration and the [documentation](https://github.com/home-assistant/home-assistant.io/pull/50173). Tractive doesn't document the values, so I worked them out from recorded tracker data.
 
-- **T3 Code**: [8 merged PRs](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Af4llenz+is%3Amerged). I fixed [settings saves that reverted edits made on disk](https://github.com/pingdotgg/t3code/pull/18582) and [running turns that changed when the model list refreshed in the background](https://github.com/pingdotgg/t3code/pull/59689).
-- **Home Assistant**: added three health status sensors for Tractive pet trackers, from the [Python client](https://github.com/zhulik/aiotractive/pull/235) to the [integration](https://github.com/home-assistant/core/pull/190347) and the [documentation](https://github.com/home-assistant/home-assistant.io/pull/50173).
-- **Spatie laravel-mobile-pass**: contributed [per-pass authentication for Apple Wallet](https://github.com/spatie/laravel-mobile-pass/pull/83), so the token in one pass can't be used to reach another. It shipped as an opt-in setting in [1.12.0](https://github.com/spatie/laravel-mobile-pass/releases/tag/1.12.0).
+## Packages
 
-## Packages I maintain
+I maintain five packages for Laravel Go and Laravel Rust.
 
-- **Klaviyo for Laravel** ([Go](https://github.com/f4llenz/laravel-klaviyo-go), [Rust](https://github.com/f4llenz/laravel-klaviyo-rust)): profiles, events and marketing consent. If someone opts out of email while a signup is waiting to retry, the Go version retries SMS only ([test](https://github.com/f4llenz/laravel-klaviyo-go/blob/v0.2.0/consent_test.go#L62-L87)).
-- **Phone numbers for Laravel Go** ([repo](https://github.com/f4llenz/laravel-phone-go)): validation, formatting and a model field.
-- **Meta Conversions API for Laravel** ([Go](https://github.com/f4llenz/laravel-meta-capi-go), [Rust](https://github.com/f4llenz/laravel-meta-capi-rust)): both versions pass the same normalisation test cases.
+- **Klaviyo** ([Go](https://github.com/f4llenz/laravel-klaviyo-go), [Rust](https://github.com/f4llenz/laravel-klaviyo-rust)): profiles, events and marketing consent, built so a delayed signup doesn't undo a newer opt-out.
+- **Meta Conversions API** ([Go](https://github.com/f4llenz/laravel-meta-capi-go), [Rust](https://github.com/f4llenz/laravel-meta-capi-rust)): queued event delivery, with customer contact details hashed before storage.
+- **Phone numbers** ([Go](https://github.com/f4llenz/laravel-phone-go)): a port of Laravel Phone.
+
+Open to software engineering roles.
